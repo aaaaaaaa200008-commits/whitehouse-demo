@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="ru" class="intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Демо для клиента: не индексировать -->
+<meta name="robots" content="noindex, nofollow">
+<title>Белый Дом Авто — тюнинг-ателье в Медведково</title>
+<meta name="description" content="Тюнинг-ателье в Медведково: защитная и цветная плёнка, бронирование стёкол, тонировка, шумоизоляция, полировка и керамика, удаление вмятин без покраски. Каждый день 11:00–21:00.">
+<style>
+@font-face { font-family: 'Golos Text'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(fonts/golos-text-cyrillic-1.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Golos Text'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(fonts/golos-text-latin-ext-2.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Golos Text'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(fonts/golos-text-latin-3.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root{
+  --bg:#efece6;--ink:#141519;--muted:rgba(20,21,25,.68);--line:rgba(20,21,25,.14);--on:#fff;--card:rgba(255,255,255,.6);
+  --pearl:#141519;--accent:#141519;--ease:cubic-bezier(.2,.7,.2,1)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg);transition:background-color .9s var(--ease)}
+body{font-family:'Golos Text',system-ui,sans-serif;color:var(--ink);background:transparent;line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* слои: огромное слово -> холст с деталью -> текст */
+#word{position:fixed;left:0;right:0;top:9vh;z-index:0;pointer-events:none;text-align:right;padding-right:3vw;
+  font-weight:800;font-size:min(19vw,300px);line-height:.9;letter-spacing:-.05em;color:rgba(20,21,25,.075);white-space:nowrap;
+  transition:opacity .5s var(--ease),transform .7s var(--ease)}
+#word.swap{opacity:0;transform:translateY(18px)}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+@supports (height:100lvh){#scene{bottom:auto;height:100lvh}}
+main,header,footer{position:relative;z-index:2}
+.nogl #scene{display:none}
+.nogl body{background:transparent}
+
+/* шапка */
+header{position:fixed;top:0;left:0;right:0;z-index:5;transition:background .3s}
+header.solid{background:rgba(255,255,255,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+.logo i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e9e6df 45%,#bdb8ae 100%);box-shadow:0 0 0 1px rgba(20,21,25,.18),0 2px 6px rgba(0,0,0,.12)}
+nav{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.bar .right{display:flex;align-items:center;gap:18px;font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s var(--ease),background .2s,color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-w{background:var(--pearl);color:var(--on)}
+.btn-o{border:1px solid var(--line);color:var(--ink)}
+.btn-o{background:rgba(255,255,255,.35)}
+.btn-o:hover{border-color:rgba(20,21,25,.5);background:rgba(255,255,255,.6)}
+.btn.sm{height:40px;padding:0 18px;font-size:14px}
+
+/* главы */
+section.beat{min-height:100vh;display:flex;align-items:center;padding:110px 0 80px}
+.beat>.wrap{width:100%}
+.col{max-width:470px}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:24px;height:1px;background:currentColor}
+h1,h2{font-weight:700;letter-spacing:-.03em;line-height:1.04}
+h1{font-size:clamp(40px,5vw,64px)}
+h2{font-size:clamp(32px,3.8vw,52px)}
+h1 span,h2 span{color:var(--muted);font-weight:500}
+.lead{font-size:18px;color:var(--muted);margin-top:20px;max-width:440px}
+.rate{display:flex;align-items:center;gap:12px;margin-top:30px;font-size:14px;color:var(--muted)}
+.rate b{font-size:22px;color:var(--ink)}
+.stars{color:#141519;letter-spacing:2px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.price{display:flex;flex-direction:column;gap:2px;margin-top:26px;border-top:1px solid var(--line)}
+.price div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.price div b{font-weight:600;white-space:nowrap}
+.price div span{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:background .2s,border-color .2s,color .2s}
+.chip:hover{border-color:rgba(20,21,25,.45)}
+.chip{background:rgba(255,255,255,.3)}
+.chip[aria-pressed=true]{background:var(--pearl);color:var(--on);border-color:var(--pearl)}
+.chip .dot{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.25) inset}
+.chip:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.meter{margin-top:24px;font-size:14px;color:var(--muted)}
+.meter .track{height:4px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}
+.meter .fill{height:100%;width:0;background:var(--pearl);transition:width .25s}
+.meter b{color:var(--ink);font-weight:600}
+.hint{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:13px;color:var(--muted)}
+.hint:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pearl);box-shadow:0 0 0 0 rgba(20,21,25,.4);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.tag{display:inline-block;font-size:11px;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:8px;vertical-align:middle;font-weight:400}
+
+/* отзывы */
+.reviews{display:grid;gap:14px;margin-top:28px}
+.reviews .rv:nth-child(n+4){display:none}
+.rv{padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.rv p{font-size:15px}
+.rv small{display:block;margin-top:8px;color:var(--muted);font-size:13px}
+
+/* запись */
+.book{width:100%;max-width:520px;padding:26px;border-radius:24px;background:rgba(255,255,255,.72);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.step{margin-top:22px}
+.step:first-of-type{margin-top:8px}
+.step>b{font-size:14px;font-weight:600}
+.step .chips{margin-top:10px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.fields input{height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.7);color:var(--ink);padding:0 14px;font:inherit;font-size:15px;outline:none}
+.fields input:focus{border-color:rgba(20,21,25,.6)}
+.fields input.bad{border-color:#e0705f}
+.sum{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.sum b{color:var(--ink);font-weight:600}
+.done{display:none;text-align:left}
+.book.ok .form{display:none}
+.book.ok .done{display:block}
+.done h3{font-size:26px;letter-spacing:-.02em;margin:6px 0 10px}
+.done p{color:var(--muted);font-size:15px}
+.demo-note{font-size:12px;color:var(--muted);margin-top:14px}
+
+/* контакты */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin-top:28px;font-size:15px}
+.facts small{display:block;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+footer{padding:28px 0 90px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+
+/* появление */
+.rise{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rise.in{opacity:1;transform:none}
+.intro .hero .rise{opacity:0}
+
+@media (max-width:860px){
+  nav{display:none}
+  .bar .right .phone{display:none}
+  #word{top:auto;bottom:auto;top:76px;font-size:23vw;text-align:center;padding:0}
+  section.beat{align-items:flex-end;padding:56vh 0 56px;min-height:100vh}
+  section.beat.tall{padding-top:52vh}
+  .col{padding-top:30px}
+  .book{background:rgba(255,255,255,.8);padding:20px}
+  .fields{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .lead{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rise{opacity:1;transform:none;transition:none}
+  #word{transition:none}
+}
+
+/* виджеты на машине */
+#spots{position:fixed;inset:0;z-index:3;pointer-events:none}
+.spot{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:10px;transform:translate(-9px,-9px);transition:opacity .4s}
+.spot .pt{width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:ping 2.2s infinite;flex:none;position:relative}
+.spot .pt:after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg);transition:background-color .9s}
+.spot .card{opacity:0;transform:translateX(-6px) scale(.96);transform-origin:left center;transition:opacity .25s var(--ease),transform .3s var(--ease);
+  padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.85);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap;font-size:13px;line-height:1.35}
+.spot .card b{display:block;font-size:14px}
+.spot .card small{color:var(--muted)}
+.spot:hover .card,.spot.on .card{opacity:1;transform:none}
+.spot.on .pt{transform:scale(1.25)}
+.spot.off{opacity:0;pointer-events:none}
+.spot.flip{flex-direction:row-reverse}
+.spot.flip .card{transform-origin:right center;transform:translateX(6px) scale(.96)}
+.spot.flip:hover .card,.spot.flip.on .card{transform:none}
+/* строки цен — кнопки */
+.price div{cursor:pointer;position:relative;transition:padding .25s var(--ease),color .2s}
+.price div:after{content:"Записаться →";position:absolute;right:0;top:50%;transform:translate(8px,-50%);opacity:0;font-size:13px;font-weight:600;color:var(--ink);transition:opacity .2s,transform .25s var(--ease)}
+.price div:hover{padding-left:10px;padding-right:170px}
+.price div:hover:after{opacity:1;transform:translate(0,-50%)}
+.price div:hover b{opacity:.5}
+/* наклон карточек и магнитные кнопки */
+.tilt{transform-style:preserve-3d;will-change:transform;transition:transform .5s var(--ease)}
+.rv{cursor:grab}
+.rv.drag{cursor:grabbing;transition:none}
+.btn,.chip{will-change:transform}
+.chip:active,.btn:active{transform:scale(.96)}
+.burst{position:fixed;pointer-events:none;z-index:9;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid rgba(20,21,25,.6);animation:burst .6s var(--ease) forwards}
+@keyframes burst{to{transform:scale(7);opacity:0}}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -6px}}
+@media (max-width:860px){.spot .card{display:none}.spot.on .card{display:block}.price div:hover{padding-right:0;padding-left:0}.price div:after{display:none}}
+@media (prefers-reduced-motion:reduce){.float{animation:none}.spot .pt{animation:none}}
+
+/* звонок — главное действие */
+.ph{width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z'/%3E%3C/svg%3E") center/contain no-repeat}
+.callnote{font-size:14px;color:var(--muted);margin-top:16px;max-width:430px}
+.orcall{margin-top:14px;font-size:14px;color:var(--muted)}
+.orcall a{color:var(--ink);font-weight:600;border-bottom:1px solid var(--line)}
+.fcall{position:fixed;right:22px;bottom:22px;z-index:6;display:flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border-radius:999px;background:var(--pearl);color:var(--on);font-weight:700;
+  box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 0 0 rgba(20,21,25,.35);animation:ring 2.6s infinite;transition:transform .25s var(--ease)}
+.fcall:hover{transform:translateY(-2px) scale(1.03)}
+.fcall .ph{width:20px;height:20px;animation:wiggle 2.6s infinite}
+@keyframes ring{0%{box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 0 0 rgba(20,21,25,.35)}60%,100%{box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 0 18px rgba(20,21,25,0)}}
+@keyframes wiggle{0%,60%,100%{transform:rotate(0)}65%{transform:rotate(-14deg)}72%{transform:rotate(12deg)}79%{transform:rotate(-8deg)}86%{transform:rotate(5deg)}}
+/* услуги */
+.col.wide{max-width:560px}
+.svc-groups{display:grid;gap:18px;margin-top:26px}
+.sg small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sg .chips{margin-top:10px;gap:7px}
+.chip.svc{height:36px;font-size:13.5px;padding:0 14px}
+.chip.svc:hover{background:rgba(255,255,255,.75);border-color:rgba(20,21,25,.4);transform:translateY(-2px)}
+.chip.svc.lit{background:var(--pearl);color:var(--on)}
+/* почему мы */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.why>div{padding:16px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.why b{display:block;font-size:16px;line-height:1.3;margin-bottom:5px}
+.why span{display:block;font-size:14px;color:var(--muted);line-height:1.45}
+.why .num{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:8px}
+/* выбор: позвонить / записаться / перезвонить */
+.book{max-width:600px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 4px}
+.pick>*{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.5);text-align:left;transition:background .2s,color .2s,transform .2s var(--ease)}
+.pick>*:hover{transform:translateY(-2px);background:rgba(255,255,255,.8)}
+.pick b{font-size:16px;display:flex;align-items:center;gap:8px}
+.pick small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.pick .on{background:var(--pearl);color:var(--on);border-color:var(--pearl)}
+.pick .on small{color:rgba(255,255,255,.7)}
+.pick .on:hover{background:var(--pearl)}
+.only-cb,.only-on{display:none}
+.on-ph{display:none}
+@media (max-width:860px){.on-ph{display:inline}}
+.mode-cb .only-cb,.mode-on .only-on{display:block}
+.chip.slot{height:36px;padding:0 13px;font-size:13.5px}
+@media (max-width:860px){.why{grid-template-columns:1fr}.pick{grid-template-columns:1fr}
+  .beat .col{background:rgba(239,236,230,.95);border-radius:22px;padding:22px 18px;margin:0 -10px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .rv,.book,.spot .card,header.solid{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  header.solid{background:rgba(239,236,230,.96)}
+  .rise,.intro .hero .rise{opacity:1!important;transform:none!important;transition:none!important}
+  #word{transition:none}
+  .on-pc{display:none}
+  .why>div{background:rgba(255,255,255,.7)}
+  .fcall{bottom:max(14px,env(safe-area-inset-bottom))}}
+@media (max-width:860px){.fcall{right:14px;bottom:14px;height:52px}.fcall span{display:none}.fcall{padding:0 16px}}
+@media (prefers-reduced-motion:reduce){.fcall,.fcall .ph{animation:none}}
+</style>
+</head>
+<body>
+<div id="word" aria-hidden="true">ГЛЯНЕЦ</div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="spots"></div>
+<a class="fcall" href="tel:+79689214460" aria-label="Позвонить"><i class="ph"></i><span>Позвонить</span></a>
+
+<header id="hdr">
+  <div class="wrap bar">
+    <a class="logo" href="#top"><i></i>Белый Дом Авто</a>
+    <nav>
+      <a href="#about">О нас</a><a href="#services">Услуги</a><a href="#film">Плёнка</a><a href="#color">Оклейка</a><a href="#tint">Тонировка</a><a href="#book">Запись</a><a href="#contacts">Контакты</a>
+    </nav>
+    <div class="right">
+      <a class="phone" href="tel:+79689214460">+7 968 921-44-60</a>
+      <a class="btn btn-w sm" href="tel:+79689214460"><i class="ph"></i>Позвонить</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 0. Глянец -->
+<section class="beat hero" data-beat="hero" data-bg="#efece6" data-paint="chosen" data-word="ГЛЯНЕЦ">
+  <div class="wrap"><div class="col">
+    <div class="eyebrow rise">Тюнинг-ателье · Медведково</div>
+    <h1 class="rise">Машина как из салона. <span>И остаётся такой.</span></h1>
+    <p class="lead rise">Защитная и цветная плёнка, тонировка, шумоизоляция, полировка и керамика. Пр. Шокальского, 50, каждый день с 11 до 21.</p>
+    <div class="ctas rise">
+      <a class="btn btn-w" href="tel:+79689214460"><i class="ph"></i>+7 968 921-44-60</a>
+      <a class="btn btn-o" href="#book" data-mode="on">Записаться онлайн</a>
+</div>
+<p class="callnote rise">Позвоните, и мастер сразу скажет цену и свободное время. Или выберите день и время на сайте.</p>
+    <div class="rate rise"><b>5,0</b><span class="stars">★★★★★</span><span>71 оценка на Яндекс Картах</span></div>
+  </div></div>
+</section>
+
+
+<!-- 0.3 О компании -->
+<section class="beat" id="about" data-beat="about" data-bg="#efece6" data-paint="chosen" data-word="МЫ">
+<div class="wrap"><div class="col wide">
+<div class="eyebrow rise">О компании</div>
+<h2 class="rise">Почему машину <span>доверяют нам</span></h2>
+<p class="lead rise">«Белый Дом Авто» — тюнинг-ателье в Медведково. Защищаем кузов и стёкла, делаем салон тише и удобнее. Вот что о нас пишут клиенты.</p>
+<div class="why">
+<div class="rise"><div class="num">5,0</div><b>Средняя оценка на Яндекс Картах</b><span>71 оценка от клиентов, все отзывы открыты.</span></div>
+<div class="rise"><b>Фотоотчёт о работе</b><span>При выдаче машины — полный фотоотчёт: видно, что и где сделано.</span></div>
+<div class="rise"><b>Материалы выбираете вы</b><span>Показываем материалы и даём выбрать из нескольких вариантов.</span></div>
+<div class="rise"><b>Вовремя и без спешки</b><span>Принимаем в назначенное время. Шумоизоляцию можно сделать за день.</span></div>
+<div class="rise"><b>Каждый день с 11 до 21</b><span>Без выходных, 840 м от метро Медведково.</span></div>
+<div class="rise"><b>Удобно подождать</b><span>Wi-Fi, можно с животными. Оплата картой, наличными или по QR-коду.</span></div>
+</div>
+</div></div>
+</section>
+
+<!-- 0.5 Услуги -->
+<section class="beat" id="services" data-beat="services" data-bg="#efece6" data-paint="chosen" data-word="УСЛУГИ">
+  <div class="wrap"><div class="col wide">
+    <div class="eyebrow rise">Что мы делаем</div>
+    <h2 class="rise">Всё для внешнего вида, <span>тишины и комфорта</span></h2>
+    <p class="lead rise">Наведите на услугу, и машина справа покажет, что это. Нажмите, чтобы записаться на неё.</p>
+    <div class="svc-groups">
+      <div class="sg rise"><small>Кузов</small><div class="chips">
+        <button class="chip svc" data-p="film" data-s="film">Защитная плёнка на зоны риска</button>
+        <button class="chip svc" data-p="film" data-s="film">Антигравийная плёнка</button>
+        <button class="chip svc" data-p="color" data-s="color">Оклейка цветной и матовой плёнкой</button>
+        <button class="chip svc" data-p="carbon" data-s="color">Ламинация карбоном</button>
+        <button class="chip svc" data-p="chrome" data-s="color">Антихром</button>
+        <button class="chip svc" data-p="swirl" data-s="shine">Полировка кузова</button>
+        <button class="chip svc" data-p="beads" data-s="shine">Керамика</button>
+        <button class="chip svc" data-p="film" data-s="film">Ремонт сколов и царапин</button>
+        <button class="chip svc" data-p="dent" data-s="dent">Удаление вмятин без покраски</button>
+      </div></div>
+      <div class="sg rise"><small>Стёкла и фары</small><div class="chips">
+        <button class="chip svc" data-p="tint" data-s="tint">Тонировка, атермальная и по ГОСТу</button>
+        <button class="chip svc" data-p="glass" data-s="film">Бронирование лобового стекла</button>
+        <button class="chip svc" data-p="glass" data-s="film">Бронирование и полировка фар</button>
+        <button class="chip svc" data-p="tint" data-s="tint">Тонировка фар</button>
+      </div></div>
+      <div class="sg rise"><small>Салон</small><div class="chips">
+        <button class="chip svc" data-p="quietd" data-s="quiet">Шумоизоляция дверей, пола, арок</button>
+        <button class="chip svc" data-p="clean" data-s="other">Химчистка салона</button>
+        <button class="chip svc" data-p="leather" data-s="other">Керамика для кожи</button>
+        <button class="chip svc" data-p="ambient" data-s="other">Контурная подсветка</button>
+      </div></div>
+      <div class="sg rise"><small>Оборудование</small><div class="chips">
+        <button class="chip svc" data-p="audio" data-s="quiet">Автозвук и магнитолы</button>
+        <button class="chip svc" data-p="glow" data-s="other">Камеры заднего вида</button>
+        <button class="chip svc" data-p="glow" data-s="other">Парктроники</button>
+        <button class="chip svc" data-p="glow" data-s="other">Доводчики дверей</button>
+        <button class="chip svc" data-p="glow" data-s="other">Подарочный сертификат</button>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 1. Защита -->
+<section class="beat" id="film" data-beat="film" data-bg="#efece6" data-paint="chosen" data-word="ЗАЩИТА">
+  <div class="wrap"><div class="col">
+    <div class="eyebrow rise">Полиуретановая плёнка и бронирование</div>
+    <h2 class="rise">Камни летят. <span>Лак остаётся целым.</span></h2>
+    <p class="lead rise">Прозрачная плёнка принимает на себя сколы, песок и реагенты. Её не видно, а кузов под ней остаётся как новый.</p>
+    <div class="hint rise" id="filmHint"><span class="on-pc">Проведите по детали, чтобы заклеить её</span><span class="on-ph">Нажмите «Заклеить всё» и посмотрите</span></div>
+    <div class="meter rise">Защищено <b id="filmPct">0%</b><div class="track"><div class="fill" id="filmFill"></div></div></div>
+    <div class="ctas rise"><button class="btn btn-o sm" id="filmAll">Заклеить всё</button><button class="btn btn-o sm" id="filmReset">Снять плёнку</button></div>
+    <div class="price rise">
+      <div><span>Зоны риска полиуретаном</span><b>по осмотру</b></div>
+      <div><span>Бронирование лобового стекла</span><b>от 25 000 ₽</b></div>
+      <div><span>Полировка и бронь фар</span><b>от 2 000 ₽</b></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 2. Цвет -->
+<section class="beat" id="color" data-beat="color" data-bg="#efece6" data-paint="chosen" data-word="ЦВЕТ">
+  <div class="wrap"><div class="col">
+    <div class="eyebrow rise">Оклейка цветной плёнкой</div>
+    <h2 class="rise">Новый цвет <span>без перекраски.</span></h2>
+    <p class="lead rise">Плёнка меняет вид машины и защищает заводской лак. Надоест — снимается без следов.</p>
+    <div class="chips rise" id="colors">
+      <button class="chip" aria-pressed="true" data-c="0.012,0.013,0.016" data-bg="#efece6" data-m="0"><i class="dot" style="background:#111"></i>Чёрный глянец</button>
+      <button class="chip" aria-pressed="false" data-c="0.80,0.79,0.76" data-bg="#efece6" data-m="0"><i class="dot" style="background:#ebe8e1"></i>Белый перламутр</button>
+      <button class="chip" aria-pressed="false" data-c="0.10,0.105,0.11" data-bg="#efece6" data-m="1"><i class="dot" style="background:#3b3d40"></i>Матовый графит</button>
+      <button class="chip" aria-pressed="false" data-c="0.02,0.07,0.22" data-bg="#efece6" data-m="0"><i class="dot" style="background:#18306e"></i>Синий металлик</button>
+      <button class="chip" aria-pressed="false" data-c="0.16,0.17,0.10" data-bg="#efece6" data-m="1"><i class="dot" style="background:#5a5c3e"></i>Хаки мат</button>
+      <button class="chip" aria-pressed="false" data-c="0.30,0.015,0.02" data-bg="#efece6" data-m="0"><i class="dot" style="background:#8d0f16"></i>Вишня</button>
+    </div>
+    <div class="chips rise"><button class="chip" id="chrome" aria-pressed="false">Антихром: молдинги в чёрный</button></div>
+    <div class="price rise">
+      <div><span>Оклейка автомобиля плёнкой</span><b>по осмотру</b></div>
+      <div><span>Антихром</span><b>от 3 000 ₽</b></div>
+      <div><span>Контурная подсветка салона</span><b>от 5 000 ₽</b></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 3. Блеск -->
+<section class="beat" id="shine" data-beat="shine" data-bg="#efece6" data-paint="chosen" data-word="БЛЕСК">
+  <div class="wrap"><div class="col">
+    <div class="eyebrow rise">Полировка и керамика</div>
+    <h2 class="rise">Убираем паутинку. <span>Закрываем керамикой.</span></h2>
+    <p class="lead rise">На солнце видны круговые царапины от моек. Полировка снимает их, а керамика держит блеск и отталкивает воду и грязь.</p>
+    <div class="hint rise"><span class="on-pc">Проведите по детали: лампа показывает паутинку, полировальник её снимает</span><span class="on-ph">Лампа показывает паутинку. Нажмите кнопку ниже: отполируем и нанесём керамику</span></div>
+    <div class="meter rise">Отполировано <b id="polPct">0%</b><div class="track"><div class="fill" id="polFill"></div></div></div>
+    <div class="ctas rise"><button class="btn btn-o sm" id="ceramic">Нанести керамику и полить водой</button></div>
+    <div class="price rise">
+      <div><span>Полировка кузова</span><b>по осмотру</b></div>
+      <div><span>Химчистка, полировка, керамика</span><b>по осмотру</b></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 4. Тонировка -->
+<section class="beat" id="tint" data-beat="tint" data-bg="#efece6" data-paint="chosen" data-word="ТОН">
+  <div class="wrap"><div class="col">
+    <div class="eyebrow rise">Тонировка стёкол</div>
+    <h2 class="rise">Темнее сзади, <span>по ГОСТу спереди.</span></h2>
+    <p class="lead rise">Атермальная плёнка держит жару и не мешает видеть дорогу. Выберите, сколько света пропускает стекло.</p>
+    <div class="chips rise" id="tints">
+      <button class="chip" aria-pressed="false" data-t="0.75">75%</button>
+      <button class="chip" aria-pressed="false" data-t="0.5">50%</button>
+      <button class="chip" aria-pressed="true" data-t="0.35">35%</button>
+      <button class="chip" aria-pressed="false" data-t="0.15">15%</button>
+      <button class="chip" aria-pressed="false" data-t="0.05">5%</button>
+    </div>
+    <p class="meter rise" id="tintNote">35% — для задних стёкол. Лобовое и передние боковые по ГОСТу — от 70%.</p>
+    <div class="price rise">
+      <div><span>Тонировка, атермальная и по ГОСТу</span><b>от 4 000 ₽</b></div>
+      <div><span>Тонировка фар</span><b>по осмотру</b></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 5. Тишина -->
+<section class="beat" id="quiet" data-beat="quiet" data-bg="#efece6" data-paint="chosen" data-word="ТИШЕ">
+  <div class="wrap"><div class="col">
+    <div class="eyebrow rise">Шумоизоляция и автозвук</div>
+    <h2 class="rise">Колёса гудят, <span>дверь дрожит. Было.</span></h2>
+    <p class="lead rise">Двери, пол, арки и багажник. Показываем материалы, даём выбрать из нескольких вариантов и делаем фотоотчёт.</p>
+    <div class="chips rise" id="noise">
+      <button class="chip" aria-pressed="true" data-v="1">Без шумоизоляции</button>
+      <button class="chip" aria-pressed="false" data-v="0.08">С шумоизоляцией</button>
+    </div>
+    <div class="price rise">
+      <div><span>Шумоизоляция</span><b>от 17 000 ₽</b></div>
+      <div><span>Автозвук</span><b>от 6 000 ₽</b></div>
+      <div><span>Камеры, парктроники, доводчики дверей</span><b>по осмотру</b></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 6. Ровно -->
+<section class="beat" id="dent" data-beat="dent" data-bg="#efece6" data-paint="chosen" data-word="РОВНО">
+  <div class="wrap"><div class="col">
+    <div class="eyebrow rise">Удаление вмятин без покраски</div>
+    <h2 class="rise">Вмятина уходит, <span>заводская краска остаётся.</span></h2>
+    <p class="lead rise">Выдавливаем металл изнутри, без шпаклёвки и покраски. Лак остаётся родным.</p>
+    <div class="ctas rise"><button class="btn btn-w" id="dentBtn">Нажмите и держите</button></div>
+    <div class="meter rise">Вмятина <b id="dentPct">100%</b><div class="track"><div class="fill" id="dentFill" style="width:100%"></div></div></div>
+    <div class="price rise">
+      <div><span>Удаление вмятин без покраски</span><b>от 5 000 ₽</b></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 7. Отзывы -->
+<section class="beat" id="reviews" data-beat="reviews" data-bg="#efece6" data-paint="chosen" data-word="5,0">
+  <div class="wrap"><div class="col">
+    <div class="eyebrow rise">Отзывы с Яндекс Карт</div>
+    <h2 class="rise">5,0 <span>по 71 оценке</span></h2>
+    <div class="reviews">
+      <div class="rv rise"><p>«В авто теперь шумов практически нет, никаких стуков, дребезжаний.»</p><small>Артём Овчаров, 20 ноября · доводчики, звук, шумоизоляция</small></div>
+      <div class="rv rise"><p>«Оклеили полиуретановой пленкой зоны риска и нанесли керамику… Машина 2023 года выглядит как новая.»</p><small>Ekaterina M., 4 декабря</small></div>
+      <div class="rv rise"><p>«В конце при выдаче машины предоставили полный фото отчёт.»</p><small>Дмитрий Володченко, 30 июня · шумоизоляция за день</small></div>
+      <div class="rv rise"><p>«Сергей мастер 3часа не торопясь отличная работа.»</p><small>Владимир Борисов, 18 ноября · керамика и тонировка</small></div>
+      <div class="rv rise"><p>«Приняли в назначенное время, без задержек. Работу выполнили быстро и качественно.»</p><small>Наталья И, 30 сентября · бронирование фар</small></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 8. Запись -->
+<section class="beat tall" id="book" data-beat="book" data-bg="#efece6" data-paint="chosen" data-word="ЗАПИСЬ">
+  <div class="wrap">
+    <div class="book rise mode-on" id="bookBox">
+      <div class="form">
+        <div class="eyebrow">Позвонить или записаться</div>
+<h2 style="font-size:clamp(28px,3vw,40px)">Как вам <span>удобнее?</span></h2>
+<div class="pick" id="pick">
+<a href="tel:+79689214460"><b><i class="ph"></i>Позвонить</b><small>Мастер сразу назовёт цену и время</small></a>
+<button type="button" data-mode="on" class="on"><b>Записаться онлайн</b><small>Выберите день и время сами</small></button>
+<button type="button" data-mode="cb"><b>Перезвоните мне</b><small>Оставьте номер, позвоним сами</small></button>
+</div>
+        <div class="step"><b>1. Услуга</b>
+          <div class="chips" id="bSvc">
+            <button class="chip" aria-pressed="true" data-s="film">Плёнка, бронь</button>
+            <button class="chip" aria-pressed="false" data-s="color">Оклейка цветом</button>
+            <button class="chip" aria-pressed="false" data-s="tint">Тонировка</button>
+            <button class="chip" aria-pressed="false" data-s="quiet">Шумоизоляция</button>
+            <button class="chip" aria-pressed="false" data-s="shine">Полировка, керамика</button>
+            <button class="chip" aria-pressed="false" data-s="dent">Вмятины</button>
+            <button class="chip" aria-pressed="false" data-s="other">Другое</button>
+          </div>
+        </div>
+        <div class="step only-cb"><b>2. Когда вам позвонить</b><div class="chips" id="bWhen"></div></div>
+<div class="step only-on"><b>2. День</b><div class="chips" id="bDay"></div></div>
+<div class="step only-on"><b>3. Время</b><div class="chips" id="bTime"></div></div>
+        <div class="step"><b class="stepn">4. Контакты</b>
+          <div class="fields">
+            <input id="bName" placeholder="Имя" autocomplete="name">
+            <input id="bPhone" placeholder="+7 ___ ___-__-__" inputmode="tel" autocomplete="tel">
+            <input id="bCar" placeholder="Машина, если хотите: марка и модель" style="grid-column:1/-1">
+          </div>
+        </div>
+        <div class="sum"><span id="bSum">Оставьте номер телефона</span><button class="btn btn-w" id="bSend">Записаться</button></div>
+        <div class="orcall">Или позвоните сами: <a href="tel:+79689214460">+7 968 921-44-60</a>, каждый день 11:00–21:00</div>
+        <p class="demo-note">Демо-версия: запись никуда не отправляется. На рабочем сайте она сразу придёт мастеру в Telegram.</p>
+      </div>
+      <div class="done">
+        <div class="eyebrow">Заявка принята</div>
+        <h3 id="dTitle">Ждём вас</h3>
+        <p id="dText"></p>
+        <p class="demo-note">Это демо: на самом деле заявка не отправлена.</p>
+        <div class="ctas"><button class="btn btn-o sm" id="bAgain">Новая заявка</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Контакты -->
+<section class="beat" id="contacts" data-beat="contacts" data-bg="#efece6" data-paint="chosen" data-word="БЕЛЫЙ">
+  <div class="wrap"><div class="col">
+    <div class="eyebrow rise">Как нас найти</div>
+    <h2 class="rise">Проезд Шокальского, 50, <span>первый этаж</span></h2>
+    <div class="facts rise">
+      <div><small>Часы</small>Каждый день 11:00–21:00</div>
+      <div><small>Метро</small>Медведково, 840 м</div>
+      <div><small>Телефон</small><a href="tel:+79689214460">+7 968 921-44-60</a></div>
+      <div><small>Пишите</small><a href="https://t.me/+79689214460" target="_blank" rel="noopener">Telegram</a> · <a href="https://vk.ru/whitehouseavto" target="_blank" rel="noopener">ВКонтакте</a></div>
+      <div><small>Оплата</small>Картой, наличными, по QR-коду</div>
+      <div><small>Пока ждёте</small>Wi-Fi, можно с животными</div>
+    </div>
+    <div class="ctas rise">
+      <a class="btn btn-w" href="tel:+79689214460"><i class="ph"></i>Позвонить</a>
+      <a class="btn btn-o" href="#book" data-mode="on">Записаться онлайн</a>
+<a class="btn btn-o" href="https://yandex.ru/maps/org/bely_dom_avto/139010067009/" target="_blank" rel="noopener">Маршрут на Яндекс Картах</a>
+    </div>
+  </div></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>© Белый Дом Авто, Москва</span><span>Новости и работы — <a href="https://t.me/wh_whitehouse" target="_blank" rel="noopener">@wh_whitehouse</a></span><span>Демо-версия · Wavefinch</span></div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* примерка цвета: ?c=ffcc00 (только для показа вариантов) */
+(function(){ var m = /[?&]c=([0-9a-f]{6})/i.exec(location.search); if (!m) return; var c = '#'+m[1];
+  document.querySelectorAll('[data-bg]').forEach(function(e){ e.setAttribute('data-bg', c); });
+  document.documentElement.style.setProperty('--bg', c); window.__bg = c; })();
+var $ = function(s){return document.querySelector(s)};
+var sceneEl = document.getElementById('scene');
+function VH(){ return (sceneEl && sceneEl.clientHeight) || innerHeight; }
+var $$ = function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+/* ---------- состояние сцены ---------- */
+var S = {           // текущее (плавно догоняет цель)
+  world:[0.937,0.925,0.902], paint:[0.012,0.013,0.016], matte:0, chips:0, swirl:0, beads:0, tint:0.35, vib:0, dent:0, chrome:1, glow:0, film:0, door:0, amb:0, clean:0
+};
+var T = JSON.parse(JSON.stringify(S));   // цель
+var chosen = {paint:[0.012,0.013,0.016], matte:0, chrome:1, tint:0.35, vib:1, beads:0, bg:'#efece6'};
+if (window.__bg){ chosen.bg = window.__bg; S.world = [1,3,5].map(function(i){ return parseInt(window.__bg.substr(i,2),16)/255; }); T.world = S.world.slice(); }
+var beatPaint = [0.012,0.013,0.016], beatMatte = 0;
+function hex(h){ return [1,3,5].map(function(i){ return parseInt(h.substr(i,2),16)/255; }); }
+function setWorld(bg){ document.documentElement.style.setProperty('--bg', bg); T.world = hex(bg); }
+var beat = 'hero', mouse = [0,0], mouseT = [0,0], lampP = [0.3,0], lampAuto = true, lampT = 0;
+
+/* ---------- маска: красный = плёнка, зелёный = отполировано ---------- */
+var MS = 256, mask = document.createElement('canvas'); mask.width = mask.height = MS;
+var mc = mask.getContext('2d'); mc.fillStyle = '#000'; mc.fillRect(0,0,MS,MS);
+var maskDirty = true;
+function brush(u, v, ch, r){
+  var x = u*MS, y = (1-v)*MS, g = mc.createRadialGradient(x,y,0,x,y,r);
+  var c = ch === 0 ? '255,0,0' : '0,255,0';
+  g.addColorStop(0,'rgba('+c+',.55)'); g.addColorStop(1,'rgba('+c+',0)');
+  mc.globalCompositeOperation = 'lighter'; mc.fillStyle = g; mc.beginPath(); mc.arc(x,y,r,0,7); mc.fill();
+  mc.globalCompositeOperation = 'source-over'; maskDirty = true;
+}
+function clearChannel(ch){
+  var d = mc.getImageData(0,0,MS,MS), a = d.data;
+  for (var i=0;i<a.length;i+=4) a[i+ch] = 0;
+  mc.putImageData(d,0,0); maskDirty = true;
+}
+
+/* ---------- геометрия детали (та же, что в шейдере) ---------- */
+var layout = {off:[0.62,-0.2], base:[0.62,-0.2], sc:0.95, fade:1};
+var drive = {spin:0, v:0, push:0, bob:0, scr:0, lastY:scrollY};
+function setLayout(){
+  var w = innerWidth, h = VH(), a = w/h;
+  if (a < 0.86){ layout.base = [-0.12, 0.3]; layout.sc = Math.min(0.62, a*0.7); layout.fade = 0; }
+  else { layout.base = [a*0.56-0.1, -0.08]; layout.sc = Math.min(0.5, a*0.29); layout.fade = 1; }
+}
+setLayout(); layout.off = layout.base.slice();
+// экранная точка -> координаты детали
+function toPanel(cx, cy){
+  var w = innerWidth, h = VH();
+  var px = (cx - w/2)/h*2, py = -(cy - h/2)/h*2;
+  return [(px - layout.off[0])/layout.sc, (py - layout.off[1])/layout.sc];
+}
+function onBody(P){
+  var x = P[0], y = P[1];
+  var belt = 0.38 + 0.04*x;
+  if (y > belt - 0.01 || y < -0.78) return false;
+  var dx = x-1.05, dy = y+0.95; if (dx*dx+dy*dy < 0.56*0.56) return false;
+  if (layout.fade && x < -1.55) return false;
+  return true;
+}
+
+/* ---------- WebGL ---------- */
+var cv = $('#scene'), gl = null;
+try { gl = cv.getContext('webgl', {alpha:true, premultipliedAlpha:true, antialias:false}); } catch(e){}
+if (!gl) document.documentElement.classList.add('nogl');
+
+var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+var FS = [
+'precision highp float;',
+'uniform vec2 uRes;uniform float uTime;uniform vec3 uPaint;uniform float uMatte,uChips,uSwirl,uBeads,uTint,uVib,uDent,uChrome,uIntro,uFade,uSpin,uBlur,uScr,uDoor,uAmb,uClean;',
+'uniform vec2 uOff,uLamp;uniform float uSc;uniform vec3 uWorld;uniform vec2 uMouse;uniform sampler2D uMask;',
+'float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+'vec2 h22(vec2 p){float n=h21(p);return vec2(n,h21(p+n));}',
+'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}',
+'float sabs(float x,float k){return sqrt(x*x+k*k);}',
+'const vec2 DENT=vec2(0.15,0.13);const vec2 SPK=vec2(-0.55,-0.4);',
+/* высота кузова */
+'float H(vec2 P){',
+'  float y=P.y,x=P.x;',
+'  float cr=0.04+0.06*x;',
+'  float h=-0.30*y*y-0.035*x*x;',
+'  h-=0.055*sabs(y-cr,0.018);',
+'  float belt=0.38+0.04*x;',
+'  h-=1.6*pow(max(0.,y-(belt-0.16)),2.);',
+'  h-=0.9*pow(max(0.,-(y+0.48)),2.);',
+'  vec2 w=P-vec2(1.05,-0.95);float d=length(w);',
+'  h+=0.03*exp(-pow((d-0.63)*9.,2.));',
+'  h-=0.006*exp(-pow((x+0.42)/0.007,2.));',
+'  h-=0.006*exp(-pow((x-0.48)/0.007,2.));',
+'  h+=0.022*sabs(y+0.36-0.03*x,0.008);',
+'  h-=0.004*exp(-pow((length(P-vec2(1.08,0.1))-0.085)/0.005,2.));',
+'  vec2 q=P-DENT;h-=uDent*0.05*exp(-dot(q,q)/0.016);',
+'  vec2 s=P-SPK;float r=length(s);h+=uVib*0.0016*sin(r*70.-uTime*11.)*exp(-r*1.3);',
+'  return h;}',
+/* студия */
+'float strip(float v,float a,float b,float soft){return smoothstep(a-soft,a+soft,v)*(1.-smoothstep(b-soft,b+soft,v));}',
+'vec3 env(vec3 r,float m){',
+'  float soft=0.012+m*0.22;float k=1.-m*0.55;',
+'  vec2 o=uMouse*0.06+vec2(uScr,0.);float sw=0.04*sin(uTime*0.25);',
+'  vec3 c=uWorld*0.16+uWorld*0.42*smoothstep(-0.6,0.8,r.y)+vec3(0.16)*k*smoothstep(-0.35,0.45,r.y+o.y)*smoothstep(0.9,0.2,r.y)*smoothstep(1.5,0.2,abs(r.x+0.3));',
+'  c+=vec3(1.9,1.88,1.82)*k*strip(r.y+o.y,0.43+sw,0.56+sw,soft)*smoothstep(1.6,0.6,abs(r.x+o.x));',
+'  c+=vec3(0.75)*k*strip(r.y+o.y,-0.16,-0.115,soft)*smoothstep(1.4,0.3,abs(r.x-0.2+o.x));',
+'  c+=vec3(1.2,1.18,1.12)*k*strip(r.x+o.x,0.62+sw,0.70+sw,soft)*smoothstep(-0.7,-0.2,r.y)*smoothstep(0.9,0.5,r.y);',
+'  c+=vec3(0.9,0.72,0.5)*0.35*k*strip(r.x+o.x,-0.95,-0.9,soft)*smoothstep(-0.4,0.2,r.y);',
+'  c+=uWorld*0.3*k*smoothstep(-0.15,-0.75,r.y)*smoothstep(1.6,0.3,abs(r.x));'+
+'  return c*uIntro;}',
+'float rbox(vec2 q,vec2 b,float r){return length(max(abs(q)-b,0.))-r;}',
+'vec2 rot(vec2 v,float a){float c=cos(a),s=sin(a);return vec2(c*v.x-s*v.y,s*v.x+c*v.y);}',
+'vec3 cabin(vec2 q,float hx,float W,float t){',
+'  float x=q.x,y=q.y;float tp=0.86-0.05*x*x;',
+'  vec3 c=vec3(0.035,0.033,0.031)+vec3(0.12,0.11,0.1)*smoothstep(-0.6,tp,y);',
+'  vec3 L=uWorld*vec3(0.62,0.58,0.52);',
+'  float aB=0.24;vec2 bc=vec2(hx+W*0.8,0.02);',
+'  vec2 bq=rot(q-bc,aB);float dB=rbox(bq,vec2(0.07,0.29),0.06);',
+'  vec2 hc=bc+vec2(sin(aB),cos(aB))*0.5;vec2 hq=rot(q-hc,aB);float dH=rbox(hq,vec2(0.07,0.035),0.045);',
+'  float post=step(abs(abs(hq.x)-0.03),0.006)*step(-0.14,hq.y)*step(hq.y,-0.04);',
+'  vec2 cq=rot(q-vec2(hx+W*0.6,-0.36),-0.07);float dC=rbox(cq,vec2(0.2,0.045),0.05);',
+'  float dR=rbox(q-vec2(hx+W*0.63,-0.5),vec2(0.15,0.045),0.008);',
+'  float flo=smoothstep(-0.56,-0.6,y);c=mix(c,vec3(0.03,0.028,0.026)*(0.8+0.2*vn(q*180.)),flo);',
+'  c=mix(c,vec3(0.02)+vec3(0.03)*smoothstep(-0.55,-0.46,y),smoothstep(0.004,-0.004,dR));',
+'  c=mix(c,vec3(0.18)+env(vec3(0.,0.5,1.),0.2)*0.2,post);',
+'  vec3 shC=L*(0.55+0.45*smoothstep(0.,-0.06,dC))*(0.75+0.25*smoothstep(-0.08,0.05,cq.y));shC*=1.-0.35*smoothstep(0.006,0.,abs(dC+0.022));',
+'  c=mix(c*(1.-0.5*smoothstep(0.05,0.,dC+0.02)),shC,smoothstep(0.005,-0.004,dC));',
+'  vec3 shB=L*(0.55+0.45*smoothstep(0.,-0.06,dB))*(0.8+0.3*smoothstep(0.05,-0.09,bq.x));shB*=1.-0.35*smoothstep(0.006,0.,abs(dB+0.022));',
+'  shB+=vec3(0.06)*smoothstep(0.02,0.,abs(bq.x+0.1))*smoothstep(0.3,0.,abs(bq.y));',
+'  c=mix(c*(1.-0.45*smoothstep(0.06,0.,dB)),shB,smoothstep(0.005,-0.004,dB));',
+'  vec3 shH=L*(0.55+0.45*smoothstep(0.,-0.04,dH));shH*=1.-0.3*smoothstep(0.005,0.,abs(dH+0.016));',
+'  c=mix(c,shH,smoothstep(0.005,-0.004,dH));',
+'  float seat=max(smoothstep(0.005,-0.004,dB),max(smoothstep(0.005,-0.004,dC),smoothstep(0.005,-0.004,dH)));',
+'  float sp=smoothstep(-0.655,-0.645,y)*smoothstep(-0.57,-0.58,y);c=mix(c,vec3(0.22)+env(vec3(0.,0.6,1.),0.1)*0.35,sp);',
+'  c+=vec3(1.,0.86,0.6)*uAmb*0.9*smoothstep(0.01,0.,abs(y-0.2))*(1.-seat)+vec3(1.,0.86,0.6)*uAmb*0.12*smoothstep(0.25,0.,abs(y-0.2));',
+'  float sw=fract(uTime*0.3);c+=vec3(0.22)*uClean*seat*smoothstep(0.05,0.,abs(x-(hx+W*(0.2+0.8*sw))))*(0.6+0.4*sin(y*90.));',
+'  c*=0.3+0.7*smoothstep(0.,0.3,t);c=mix(c,vec3(0.1)+env(vec3(0.3,0.4,1.),0.3)*0.25,smoothstep(0.035,0.015,t));',
+'  c*=0.55+0.45*smoothstep(0.,0.025,min(min(x-hx,hx+W-x),tp-y));',
+'  return c;}',
+'void main(){',
+'  vec2 fc=gl_FragCoord.xy;vec2 p=(fc-0.5*uRes)/uRes.y*2.;',
+'  vec2 P=(p-uOff)/uSc;float px=2./uRes.y/uSc;',
+'  float dS=0.;vec3 cab=vec3(-1.);',
+'  if(uDoor>0.001){float x0=P.x,y0=P.y;float tp0=0.86-0.05*x0*x0;',
+'    if(y0>-0.655&&y0<tp0){',
+'      for(int i=0;i<2;i++){float hx=i==0?-0.42:-1.62;float W=i==0?0.9:1.2;',
+'        float th=uDoor*(i==0?1.22:1.1);float c=cos(th),sn=sin(th);float u=x0-hx;',
+'        if(u>0.&&u<W){',
+'          bool open=u>=W*c;',
+'          if(!open){float ud=u/c;float yc=0.05;float k=1.+0.12*sn*ud/W;P=vec2(hx+ud,yc+(y0-yc)/k);dS=sn*(0.4+0.6*ud/W);',
+'            if(P.y>0.86-0.05*P.x*P.x-0.004||P.y<-0.65){open=true;P=vec2(x0,y0);dS=0.;}}',
+'          if(open)cab=cabin(vec2(x0,y0),hx,W,(u-W*c)/max(W*(1.-c),1e-3));',
+'        }}}}',
+'  vec2 uv=fc/uRes;vec4 M=texture2D(uMask,vec2(uv.x,1.-uv.y));',
+'  float x=P.x,y=P.y;',
+'  float belt=0.38+0.04*x;float top=0.86-0.05*x*x;',
+'  float bot=-0.78;',
+'  vec2 w=P-vec2(1.05,-0.95);float wd=length(w);',
+'  float alpha=1.;vec3 col;',
+'  float fadeL=mix(1.,smoothstep(-1.95,-1.1,x),uFade);',
+'  if(cab.x>=0.){gl_FragColor=vec4(cab*uIntro*fadeL,fadeL);return;}',
+'  if(y>top){gl_FragColor=vec4(0.);return;}',
+'  if(wd<0.56&&y>bot-0.4){',
+'    float a=atan(w.y,w.x);float ar=a+uSpin;vec2 wn=w/max(wd,1e-4);',
+'    if(wd>0.5){col=vec3(0.004)+vec3(0.006)*vn(vec2(a*60.,wd*90.));}',
+'    else if(wd>0.345){',
+       /* шина: объём боковины, надпись, протектор */
+'      float t=(wd-0.4225)/0.0775;float sh=sqrt(max(0.,1.-t*t));',
+'      vec3 n=normalize(vec3(wn*t*0.9,sh+0.2));vec3 r=reflect(vec3(0,0,-1),n);',
+'      col=vec3(0.016)+vec3(0.022)*sh+env(r,0.85)*0.05;',
+'      float band=step(0.405,wd)*step(wd,0.437);float aa=ar*(0.5/0.42)*42.;',
+'      float let=step(0.45,h21(vec2(floor(aa),floor((wd-0.405)/0.008))))*step(0.25,fract(aa))*band*step(abs(mod(ar+3.1416,6.2832)-3.1416-1.35),0.75);',
+'      col+=vec3(0.07)*mix(let,0.25*band,uBlur)+vec3(0.02)*band*step(abs(mod(ar+3.1416,6.2832)-3.1416+1.8),0.4)*step(0.5,fract(ar*30.));',
+'      float tr=step(0.484,wd)*(0.5+0.5*sign(sin(ar*90.)));col+=vec3(0.012)*tr;',
+'      col*=0.75+0.25*smoothstep(0.35,0.37,wd);}',
+'    else{',
+'      float rn=wd/0.34;',
+       /* за спицами: барабан, тормозной диск с отверстиями, суппорт */
+'      vec3 back=vec3(0.012)*(0.6+0.4*rn);',
+'      if(wd<0.27&&wd>0.09){',
+'        float g=0.5+0.5*sin(wd*900.);vec3 dn2=normalize(vec3(wn*0.15,1.));',
+'        back=vec3(0.11)+vec3(0.03)*g+env(reflect(vec3(0,0,-1),dn2),0.7)*0.12;',
+'        float ha=fract(ar*30./6.2832)-0.5,hr=fract((wd-0.13)/0.032+0.5*step(0.5,fract(ar*15./6.2832)))-0.5;',
+'        float hole=smoothstep(0.32,0.22,length(vec2(ha*wd*6.2832/30./0.032,hr)))*step(0.15,wd)*step(wd,0.25);',
+'        back=mix(back,vec3(0.01),hole*(1.-uBlur*0.8));',
+'        back*=0.55+0.45*smoothstep(0.09,0.12,wd);}',
+'      float cal=step(abs(a-2.3),0.42)*step(0.17,wd)*step(wd,0.3);',
+'      if(cal>0.){float ct=(wd-0.235)/0.065;vec3 cn=normalize(vec3(wn*ct*0.7,1.));vec3 cr2=reflect(vec3(0,0,-1),cn);',
+'        float ce=smoothstep(0.42,0.38,abs(a-2.3))*smoothstep(0.17,0.18,wd)*smoothstep(0.3,0.29,wd);',
+'        vec3 cc=uWorld*(0.55+0.35*max(0.,dot(cn,normalize(vec3(-0.3,0.6,0.8)))))+env(cr2,0.3)*0.12;',
+'        back=mix(back*0.3,cc,ce);}',
+       /* сдвоенные спицы с фаской */
+'      float sa=fract(ar*5./6.2832+0.25)-0.5;float off=0.055*smoothstep(0.08,0.3,wd);',
+'      float sd=abs(abs(sa)-off);float sw=mix(0.06,0.026,smoothstep(0.08,0.31,wd));',
+'      float spoke=smoothstep(sw,sw-0.008,sd)*step(0.08,wd);',
+'      float bev=clamp((sw-sd)/sw,0.,1.);',
+'      vec2 tg=vec2(-wn.y,wn.x)*sign(sa)*sign(abs(sa)-off);',
+'      vec3 sn=normalize(vec3(tg*(1.-smoothstep(0.,0.5,bev))*0.9+wn*rn*0.35,1.));vec3 sr=reflect(vec3(0,0,-1),sn);',
+'      vec3 scol=vec3(0.13)+env(sr,0.12)*0.62;',
+'      spoke=mix(spoke,0.32*step(0.08,wd),uBlur);col=mix(back,mix(scol,vec3(0.09)+env(vec3(wn*0.3,1.),0.4)*0.3,uBlur),spoke);',
+       /* обод: полка и внешняя кромка */
+'      float lip=smoothstep(0.30,0.307,wd);vec3 ln=normalize(vec3(wn*(wd-0.32)*30.,1.));',
+'      col=mix(col,vec3(0.18)+env(reflect(vec3(0,0,-1),ln),0.05)*0.8,lip);',
+'      col*=1.-0.6*smoothstep(0.012,0.,abs(wd-0.302));',
+       /* ступица, гайки, колпачок */
+'      if(wd<0.09){vec3 hn=normalize(vec3(wn*rn*1.4,1.));col=vec3(0.1)+env(reflect(vec3(0,0,-1),hn),0.2)*0.5;',
+'        float la=fract(ar*5./6.2832)-0.5;vec2 lq=vec2(la*6.2832/5.*wd,wd-0.066);float lug=smoothstep(0.012,0.009,length(lq));',
+'        col=mix(col,vec3(0.05)+env(reflect(vec3(0,0,-1),normalize(vec3(lq*30.,1.))),0.1)*0.7,lug);',
+'        float cap=smoothstep(0.042,0.039,wd);col=mix(col,vec3(0.02)+env(reflect(vec3(0,0,-1),normalize(vec3(wn*rn*2.,1.))),0.)*0.35,cap);',
+'        col=mix(col,uWorld*0.8,smoothstep(0.016,0.013,wd)*cap);',
+'        col*=1.-0.5*smoothstep(0.006,0.,abs(wd-0.088));}',
+'    }',
+'    alpha=smoothstep(bot-0.4,bot-0.15,y);gl_FragColor=vec4(col*alpha*fadeL,alpha*fadeL);return;}',
+'  if(y<bot){',
+     /* пол: тусклое отражение */
+'    float sh=smoothstep(bot-0.32,bot,y)*0.42*smoothstep(1.9,0.9,abs(x-0.1));gl_FragColor=vec4(0.,0.,0.,sh*fadeL);return;}',
+'  if(y>belt){',
+     /* стекло */
+'    float pil=smoothstep(0.035,0.03,abs(x+0.42));',
+'    vec2 g=P*vec2(1.,1.);float bok=0.;',
+'    for(int i=0;i<7;i++){float fi=float(i);vec2 c=vec2(fract(h21(vec2(fi,3.))+uTime*0.008*(0.5+fi*0.1)+uScr*0.6)*4.-2.,belt+0.12+0.4*h21(vec2(fi,9.)));',
+'      bok+=smoothstep(0.05,0.035,length(g-c))*(0.4+0.6*h21(vec2(fi,1.)));}',
+'    vec3 inside=vec3(0.07,0.075,0.085)+vec3(1.,0.75,0.45)*bok*0.9+vec3(0.12)*smoothstep(belt,top,y);',
+'    float T=uTint;vec3 n=normalize(vec3(0.04*x,-0.1,1.));vec3 r=reflect(vec3(0,0,-1),n);',
+'    col=inside*pow(T,0.8)*1.6+env(r,0.)*0.08+vec3(0.006,0.007,0.009);',
+'    float qd=smoothstep(0.022,0.017,abs(x-0.52));pil=max(pil,qd);',
+'    col+=vec3(0.05)*smoothstep(0.05,0.,abs(x*0.55-(y-belt)+0.6))*smoothstep(0.2,0.,abs(y-belt-0.2));',
+'    col=mix(col,vec3(0.004)+env(r,0.)*0.12,pil);',
+'    col=mix(col,vec3(0.006),smoothstep(0.03,0.024,y-belt)*step(0.012,y-belt)*(1.-uChrome*0.5));',
+'    float edge=smoothstep(0.012,0.,abs(y-belt-0.012));',
+'    vec3 chromeC=vec3(0.5)+env(vec3(0.,0.5,1.),0.)*0.5;col=mix(col,mix(vec3(0.01)+env(r,0.3)*0.1,chromeC,uChrome),edge);',
+'    float tb=smoothstep(0.02,0.,abs(y-top+0.01));col=mix(col,mix(vec3(0.01),chromeC*0.9,uChrome),tb);',
+'    col*=1.-0.35*dS;alpha=smoothstep(top,top-0.01,y);gl_FragColor=vec4(col*alpha*fadeL,alpha*fadeL);return;}',
+   /* кузов */
+'  float e=0.0025;float h0=H(P);',
+'  vec2 dh=vec2(H(P+vec2(e,0.))-h0,H(P+vec2(0.,e))-h0)/e;',
+'  float film=clamp(M.r*1.6,0.,1.);float pol=clamp(M.g*1.6,0.,1.);',
+'  float peel=(vn(P*140.)-0.5)*0.006*(1.-uMatte);',
+'  dh+=vec2(peel,vn(P*140.+7.)*0.006-0.003);',
+   /* капли керамики */
+'  float drop=0.;vec2 dn=vec2(0.);',
+'  if(uBeads>0.01){vec2 g=P*vec2(14.,14.);vec2 id=floor(g);float sp=h21(id);g.y+=uTime*0.05*step(0.8,sp);id=floor(g);vec2 f=fract(g)-0.5;',
+'    vec2 o=(h22(id)-0.5)*0.5;float rr=(0.12+0.2*h21(id+3.))*uBeads;vec2 q=f-o;float d=length(q);',
+'    if(d<rr&&h21(id+7.)>0.25){float z=sqrt(1.-d*d/(rr*rr));dn=q/rr*1.4;drop=1.;}}',
+'  vec3 n=normalize(vec3(-dh*0.9-dn+vec2(-dS*0.9,0.),1.));',
+'  vec3 V=vec3(0,0,1);vec3 r=reflect(-V,n);',
+'  float m=uMatte;',
+'  vec3 E=env(r,m);',
+'  float fr=0.045+0.955*pow(1.-max(n.z,0.),5.);',
+'  float dif=0.35+0.65*max(dot(n,normalize(vec3(-0.3,0.6,0.8))),0.);',
+'  vec3 paint=uPaint;',
+   /* металлик-искра */
+'  float fl=step(0.985,h21(floor(fc*0.5)+floor(uTime*2.)*0.))*0.6;',
+'  col=paint*dif*0.9+E*mix(0.11,0.55,fr)*(1.-0.35*m)+paint*fl*E*0.6*(1.-smoothstep(0.1,0.5,dot(paint,vec3(0.33))));',
+   /* паутинка вокруг бликов */
+'  float sw=uSwirl*(1.-pol);',
+'  if(uSwirl>0.01){vec2 c1=P-uLamp;float rr=length(c1);float lamp=exp(-rr*rr/0.0035)*1.6+exp(-rr*rr/0.06)*0.12;',
+'    col+=vec3(1.,0.97,0.92)*lamp*uSwirl;',
+'    float ring=pow(abs(sin(rr*620.+vn(P*5.)*10.)),70.);ring=mix(0.095,ring,clamp((0.0101/px-2.5)/3.,0.,1.));float seg=smoothstep(0.4,0.75,vn(vec2(atan(c1.y,c1.x)*7.,rr*16.)));',
+'    col+=vec3(0.85)*ring*seg*sw*smoothstep(0.42,0.06,rr)*0.9;}',
+   /* сколы и царапины там, где нет плёнки */
+'  float ch=uChips*(1.-film);',
+'  if(ch>0.01){vec2 g=P*15.;vec2 id=floor(g);vec2 f=fract(g)-0.5;vec2 o=(h22(id)-0.5)*0.6;float d=length(f-o);',
+'    float rr=0.05+0.12*h21(id+2.);float vis=step(1.-ch*0.38,h21(id+5.))*step(y,belt-0.04)*step(-0.6,y);',
+'    float chip=smoothstep(rr,rr*0.6,d)*vis;col=mix(col,vec3(0.42,0.41,0.39)*uIntro,chip);',
+'    float rim=smoothstep(rr*1.25,rr,d)*(1.-smoothstep(rr,rr*0.7,d))*vis;col+=vec3(0.12)*rim;',
+'    float sc=smoothstep(0.994,1.,abs(sin(dot(P,vec2(0.94,0.34))*260.+vn(P*3.)*30.)))*step(0.72,vn(P*2.3+3.))*ch;col+=E*sc*0.6+vec3(0.05)*sc;}',
+   /* плёнка: чуть больше глянца и видимый край */
+'  if(film>0.01){col+=E*0.06*film;float edge=smoothstep(0.08,0.,abs(M.r*1.6-0.5))*step(M.r,0.62);col+=vec3(0.18)*edge*0.5;}',
+   /* капли */
+'  if(drop>0.){col=col*0.55+E*0.5+vec3(0.02);}',
+   /* молдинг у стекла */
+'  float sill=smoothstep(-0.655,-0.665,y);',
+'  if(sill>0.){vec3 pc=vec3(0.018)+vec3(0.012)*vn(P*260.)+E*0.04;pc+=vec3(0.06)*smoothstep(0.012,0.,abs(y+0.69))*(1.-m);col=mix(col,pc,sill);}',
+'  float gap=smoothstep(0.0055,0.0018,abs(x+0.42))+smoothstep(0.0055,0.0018,abs(x-0.48));',
+'  gap+=smoothstep(0.0055,0.0018,abs(y+0.655))*step(x,1.6);',
+'  gap+=smoothstep(0.0045,0.0012,abs(length(P-vec2(1.08,0.1))-0.085));',
+'  gap*=step(y,belt-0.01);col*=1.-0.85*clamp(gap,0.,1.);',
+'  col+=E*0.12*(smoothstep(0.004,0.,abs(x+0.412))+smoothstep(0.004,0.,abs(x-0.488)))*step(y,belt-0.01)*step(-0.65,y);',
+'  float mold=smoothstep(0.012,0.,abs(y-belt+0.005));vec3 chromeC=vec3(0.45)+E*0.6;col=mix(col,mix(vec3(0.008)+E*0.15,chromeC,uChrome),mold);',
+   /* ручка двери */
+'  vec2 hd=(P-vec2(-0.05,0.2))*vec2(1.,3.6);float hdl=smoothstep(0.13,0.12,length(max(abs(hd)-vec2(0.06,0.),0.)));',
+'  vec2 hd2=(P-vec2(-1.25,0.2))*vec2(1.,3.6);hdl=max(hdl,smoothstep(0.13,0.12,length(max(abs(hd2)-vec2(0.06,0.),0.))));',
+'  float pocket=smoothstep(0.2,0.17,length((P-vec2(-0.05,0.19))*vec2(1.,2.)))+smoothstep(0.2,0.17,length((P-vec2(-1.25,0.19))*vec2(1.,2.)));',
+'  col*=1.-0.18*clamp(pocket,0.,1.)*(1.-hdl);',
+'  col=mix(col,vec3(0.01)+E*mix(0.25,0.7,uChrome)*smoothstep(-0.12,0.1,-hd.y),hdl);',
+'  float key=smoothstep(0.017,0.013,length(P-vec2(-1.36,0.2)));col=mix(col,vec3(0.02)+E*0.5*smoothstep(0.016,0.,length(P-vec2(-1.364,0.206))),key);',
+'  col*=1.-0.25*dS;gl_FragColor=vec4(col*fadeL,fadeL);',
+'}'
+].join('\n');
+
+var prog, U = {}, tex;
+function sh(t, s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){window.__whError=gl.getShaderInfoLog(o);throw new Error(window.__whError);}return o;}
+if (gl){
+  try{
+    prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(window.__whError = gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+    var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+    var al = gl.getAttribLocation(prog,'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+    ['uRes','uTime','uSpin','uBlur','uScr','uDoor','uAmb','uClean','uPaint','uMatte','uChips','uSwirl','uBeads','uTint','uVib','uDent','uChrome','uIntro','uFade','uOff','uLamp','uSc','uWorld','uMouse','uMask'].forEach(function(n){U[n]=gl.getUniformLocation(prog,n);});
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.uniform1i(U.uMask, 0);
+  }catch(e){ gl = null; document.documentElement.classList.add('nogl'); console.warn(e); }
+}
+
+var dpr = 1, quality = 1, perfAcc = 0, perfN = 0;
+var lastW = 0, lastH = 0;
+function resize(){
+  var nw = innerWidth, nh = VH();
+  if (nw === lastW && Math.abs(nh - lastH) < 2) return;
+  lastW = nw; lastH = nh;
+  setLayout();
+  if (!gl) return;
+  var w = innerWidth, h = VH();
+  var budget = w < 860 ? 1.4e6 : 3.6e6;
+  dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(budget/(w*h))) * quality;
+  cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+  gl.viewport(0,0,cv.width,cv.height);
+}
+addEventListener('resize', resize); resize();
+
+/* ---------- цели по главам ---------- */
+function applyBeat(b){
+  var t = T, sec = $('[data-beat="'+b+'"]'), bg = sec.getAttribute('data-bg'), pt = sec.getAttribute('data-paint');
+  setWorld(bg === 'chosen' ? chosen.bg : bg);
+  t.paint = chosen.paint.slice(); t.matte = chosen.matte; t.chrome = chosen.chrome;
+  t.chips = 0; t.swirl = 0; t.beads = chosen.beads; t.tint = 0.6; t.vib = 0; t.dent = 0; t.door = 0; t.amb = 0; t.clean = 0;
+  if (b === 'film'){ t.paint=[0.012,0.013,0.016]; t.matte=0; t.chips = 1; }
+  if (b === 'color'){ }
+  if (b === 'shine'){ t.paint=[0.012,0.013,0.016]; t.matte=0; t.swirl = 1; t.beads = chosen.beads; }
+  if (b === 'tint'){ t.tint = chosen.tint; }
+  if (b === 'quiet'){ t.vib = chosen.vib; }
+  if (b === 'dent'){ t.dent = dentLeft; }
+  if (pt && pt !== 'chosen'){ t.paint = pt.split(',').map(Number); t.matte = 0; }
+  beatPaint = t.paint.slice(); beatMatte = t.matte;
+  if (b === 'book'){ previewService(); }
+}
+var dentLeft = 1;
+
+var word = $('#word');
+function setBeat(b, w){
+  if (b === beat) return;
+  beat = b; applyBeat(b);
+  if (word.textContent !== w){
+    word.classList.add('swap');
+    setTimeout(function(){ word.textContent = w; word.classList.remove('swap'); }, reduce ? 0 : 260);
+  }
+}
+var beats = $$('[data-beat]');
+function pickBeat(){
+  var mid = VH()*0.5, best = beats[0];
+  for (var i=0;i<beats.length;i++){ var r = beats[i].getBoundingClientRect(); if (r.top <= mid) best = beats[i]; }
+  setBeat(best.getAttribute('data-beat'), best.getAttribute('data-word'));
+  $('#hdr').classList.toggle('solid', scrollY > 40);
+}
+addEventListener('scroll', pickBeat, {passive:true});
+
+/* появление текста */
+var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var k=[].indexOf.call(e.target.parentNode.children, e.target); e.target.style.transitionDelay = (reduce||innerWidth<860?0:Math.min(k,6)*70)+'ms'; e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:0.15});
+$$('.rise').forEach(function(el){ io.observe(el); });
+
+/* ---------- кисть посетителя ---------- */
+var last = null, cover = {film:0, pol:0};
+function stroke(cx, cy){
+  if (beat !== 'film' && beat !== 'shine') { last = null; return; }
+  var P = toPanel(cx, cy); if (!onBody(P)) { last = null; return; }
+  var u = cx/innerWidth, v = 1 - cy/VH(), r = Math.max(14, MS*0.055*layout.sc*(VH()/innerWidth)*1.6);
+  var ch = beat === 'film' ? 0 : 1;
+  if (last){ var du=u-last[0], dv=v-last[1], n=Math.ceil(Math.hypot(du*MS,dv*MS)/(r*0.35)); n=Math.min(n,20); for(var i=1;i<=n;i++) brush(last[0]+du*i/n, last[1]+dv*i/n, ch, r); }
+  else brush(u, v, ch, r);
+  last = [u, v]; measureSoon();
+  if (beat === 'film') $('#filmHint').style.opacity = .4;
+}
+addEventListener('pointermove', function(e){
+  mouseT = [e.clientX/innerWidth*2-1, -(e.clientY/VH()*2-1)];
+  if (e.pointerType === 'mouse' || (e.buttons && e.pointerType === 'pen')) stroke(e.clientX, e.clientY);
+  var LP = toPanel(e.clientX, e.clientY); if (onBody(LP)) { lampP = LP; lampAuto = false; clearTimeout(lampT); lampT = setTimeout(function(){ lampAuto = true; }, 2500); }
+}, {passive:true});
+
+addEventListener('touchend', function(){ last = null; }, {passive:true});
+document.addEventListener('mouseleave', function(){ last = null; });
+
+// доля покрытия по сетке точек детали
+var mTimer = 0;
+function measureSoon(){ if (mTimer) return; mTimer = setTimeout(function(){ mTimer = 0; measure(); }, 160); }
+function measure(){
+  var d = mc.getImageData(0,0,MS,MS).data, w = innerWidth, h = VH(), tot=0, f=0, p=0;
+  for (var gy=0; gy<24; gy++) for (var gx=0; gx<40; gx++){
+    var cx = (gx+0.5)/40*w, cy = (gy+0.5)/24*h, P = toPanel(cx, cy);
+    if (!onBody(P) || P[1] < -0.6) continue;
+    var ix = Math.min(MS-1, Math.floor(cx/w*MS)), iy = Math.min(MS-1, Math.floor(cy/h*MS)), k=(iy*MS+ix)*4;
+    tot++; if (d[k] > 150) f++; if (d[k+1] > 150) p++;
+  }
+  var fp = tot ? Math.round(f/tot*100) : 0, pp = tot ? Math.round(p/tot*100) : 0;
+  $('#filmPct').textContent = fp+'%'; $('#filmFill').style.width = fp+'%';
+  $('#polPct').textContent = pp+'%'; $('#polFill').style.width = pp+'%';
+}
+function sweep(ch, done){
+  var w = innerWidth, h = VH(), k = 0, steps = 26;
+  (function go(){
+    for (var j=0;j<4;j++){
+      var t = (k*4+j)/(steps*4), x = (0.35 + 0.65*t)*w;
+      for (var s=0;s<14;s++){ var cy=(s+0.5)/14*h, P=toPanel(x,cy); if(onBody(P)) brush(x/w, 1-cy/h, ch, 30); }
+    }
+    k++; measure(); if (k < steps) requestAnimationFrame(go); else if (done) done();
+  })();
+}
+$('#filmAll').onclick = function(){ sweep(0); };
+$('#filmReset').onclick = function(){ clearChannel(0); measure(); };
+
+/* ---------- цвет ---------- */
+function group(id, fn){
+  var bs = $$(id+' .chip');
+  bs.forEach(function(b){ b.addEventListener('click', function(){ bs.forEach(function(x){x.setAttribute('aria-pressed', x===b);}); fn(b); }); });
+}
+group('#colors', function(b){
+  chosen.paint = b.dataset.c.split(',').map(Number); chosen.matte = +b.dataset.m;
+  T.paint = chosen.paint.slice(); T.matte = chosen.matte;
+});
+$('#chrome').onclick = function(){
+  chosen.chrome = chosen.chrome ? 0 : 1; T.chrome = chosen.chrome;
+  this.setAttribute('aria-pressed', !chosen.chrome);
+};
+
+/* ---------- керамика ---------- */
+$('#ceramic').onclick = function(){
+  var btn = this;
+  sweep(1, function(){ chosen.beads = 1; T.beads = 1; btn.textContent = 'Керамика нанесена'; });
+};
+
+/* ---------- тонировка ---------- */
+var tintNotes = {
+  '0.75':'75% — можно на лобовое и передние боковые: по ГОСТу нужно не меньше 70%.',
+  '0.5':'50% — только для задних стёкол.',
+  '0.35':'35% — для задних стёкол. Лобовое и передние боковые по ГОСТу — от 70%.',
+  '0.15':'15% — задние стёкла, салон почти не видно.',
+  '0.05':'5% — «лимузин», только задние стёкла.'
+};
+group('#tints', function(b){ chosen.tint = +b.dataset.t; T.tint = chosen.tint; $('#tintNote').textContent = tintNotes[b.dataset.t]; });
+
+/* ---------- шумоизоляция ---------- */
+group('#noise', function(b){ chosen.vib = +b.dataset.v; T.vib = chosen.vib; });
+
+/* ---------- вмятина: нажать и держать ---------- */
+var holding = false, db = $('#dentBtn');
+function hold(on){ holding = on; db.textContent = on ? 'Выдавливаем…' : (dentLeft < 0.02 ? 'Готово, ровно' : 'Нажмите и держите'); }
+db.addEventListener('pointerdown', function(e){ e.preventDefault(); hold(true); });
+['pointerup','pointerleave','pointercancel'].forEach(function(n){ db.addEventListener(n, function(){ hold(false); }); });
+db.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+/* ---------- запись ---------- */
+var svc = 'film';
+var svcNames = {film:'Плёнка, бронь',color:'Оклейка цветом',tint:'Тонировка',quiet:'Шумоизоляция',shine:'Полировка, керамика',dent:'Вмятины',other:'Другое'};
+var svcPicked = '';
+function previewService(){
+  var t = T; t.chips=0; t.swirl=0; t.vib=0; t.dent=0; t.tint=0.6;
+  t.paint = chosen.paint.slice(); t.matte = chosen.matte;
+  if (svc === 'tint') t.tint = 0.12;
+  if (svc === 'quiet') t.vib = 0.6;
+  if (svc === 'dent') t.dent = 0.7;
+  if (svc === 'shine') t.beads = 1;
+  t.door = 0; t.amb = 0; t.clean = 0;
+  if (svc === 'other' && /салон|кож|подсвет/i.test(svcNames.other)){ t.door = 1; t.clean = /подсвет/i.test(svcNames.other) ? 0 : 1; t.amb = /подсвет/i.test(svcNames.other) ? 1 : 0; }
+  if (svc === 'film') { t.paint = [0.012,0.013,0.016]; t.matte = 0; }
+  if (svc === 'color' && chosen.paint[0] < 0.05 && chosen.paint[2] < 0.05) { t.paint = [0.80,0.79,0.76]; t.matte = 0; }
+}
+group('#bSvc', function(b){ svc = b.dataset.s; if (beat === 'book') previewService(); upd(); });
+var when = null, whenLabel = '';
+function wire(box, fn){
+  var bs = [].slice.call(box.querySelectorAll('.chip'));
+  bs.forEach(function(b){ b.addEventListener('click', function(){ bs.forEach(function(x){x.setAttribute('aria-pressed', x===b);}); fn(b); }); });
+}
+(function(){
+  var now = new Date(), h = now.getHours(), open = h >= 11 && h < 21, box = $('#bWhen');
+  var opts = [];
+  if (open) opts.push(['now','Сейчас, в течение 15 минут','в течение 15 минут']);
+  if (h < 19) opts.push(['today','Сегодня до 21:00','сегодня до 21:00']);
+  opts.push(['tmr_am','Завтра с 11 до 15','завтра с 11 до 15'], ['tmr_pm','Завтра с 15 до 21','завтра с 15 до 21'], ['msg','Лучше напишите в Telegram','в Telegram']);
+  opts.forEach(function(o, i){
+    var b = document.createElement('button'); b.className = 'chip'; b.setAttribute('aria-pressed', i === 0); b.textContent = o[1]; b.dataset.w = o[0]; b.dataset.l = o[2]; box.appendChild(b);
+  });
+  when = opts[0][0]; whenLabel = opts[0][2];
+  wire(box, function(b){ when = b.dataset.w; whenLabel = b.dataset.l; upd(); });
+})();
+var mode = 'on', day = null, dayLabel = '', slot = '';
+function setMode(m){
+  mode = m; var box = $('#bookBox'); box.classList.toggle('mode-on', m==='on'); box.classList.toggle('mode-cb', m==='cb');
+  $$('#pick [data-mode]').forEach(function(x){ x.classList.toggle('on', x.dataset.mode===m); });
+  $('.stepn').textContent = (m==='on' ? '4' : '3') + '. Контакты';
+  $('#bSend').textContent = m==='on' ? 'Записаться' : 'Перезвоните мне';
+  upd();
+}
+$$('#pick [data-mode]').forEach(function(b){ b.addEventListener('click', function(){ setMode(b.dataset.mode); }); });
+$$('a[data-mode]').forEach(function(a){ a.addEventListener('click', function(){ setMode(a.dataset.mode); }); });
+function slots(){
+  var box = $('#bTime'), h0 = 11, now = new Date(); box.innerHTML = ''; slot = '';
+  if (day === 0) h0 = Math.max(11, now.getHours()+2);
+  for (var h=h0; h<=19; h++){
+    var b = document.createElement('button'); b.className = 'chip slot'; b.textContent = h+':00'; b.setAttribute('aria-pressed', !slot);
+    if (!slot) slot = b.textContent; box.appendChild(b);
+  }
+  wire(box, function(b){ slot = b.textContent; upd(); });
+}
+(function(){
+  var dn = ['вс','пн','вт','ср','чт','пт','сб'], mn = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  var now = new Date(), box = $('#bDay'), first = true;
+  for (var i=0;i<8;i++){
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate()+i);
+    if (i===0 && now.getHours() >= 18) continue;
+    var lab = i===0 ? 'Сегодня' : i===1 ? 'Завтра' : dn[d.getDay()]+', '+d.getDate();
+    var b = document.createElement('button'); b.className = 'chip slot'; b.textContent = lab; b.setAttribute('aria-pressed', first);
+    b.dataset.i = i; b.dataset.l = (i===0?'сегодня, ':i===1?'завтра, ':'')+d.getDate()+' '+mn[d.getMonth()]; box.appendChild(b);
+    if (first){ day = i; dayLabel = b.dataset.l; first = false; }
+  }
+  wire(box, function(b){ day = +b.dataset.i; dayLabel = b.dataset.l; slots(); upd(); });
+  slots();
+})();
+function upd(){
+  if (mode === 'on') $('#bSum').innerHTML = '<b>'+svcNames[svc]+'</b> · '+dayLabel+' в '+slot;
+  else $('#bSum').innerHTML = '<b>'+svcNames[svc]+'</b> · '+(when === 'msg' ? 'ответим в Telegram' : 'позвоним '+whenLabel);
+}
+upd();
+function fmtPhone(v){
+  var d = v.replace(/\D/g,''); if (d[0]==='8') d='7'+d.slice(1); if (d[0]!=='7') d='7'+d; d=d.slice(0,11);
+  var o='+7'; if(d.length>1)o+=' '+d.slice(1,4); if(d.length>4)o+=' '+d.slice(4,7); if(d.length>7)o+='-'+d.slice(7,9); if(d.length>9)o+='-'+d.slice(9,11); return o;
+}
+$('#bPhone').addEventListener('input', function(){ this.value = fmtPhone(this.value); this.classList.remove('bad'); });
+$('#bSend').onclick = function(){
+  var ph = $('#bPhone'), nm = $('#bName');
+  if (ph.value.replace(/\D/g,'').length < 11){ ph.classList.add('bad'); ph.focus(); $('#bSum').innerHTML = '<b>Укажите номер телефона</b>'; return; }
+  var name = nm.value.trim();
+  if (mode === 'on'){
+    $('#dTitle').textContent = (name ? name+', вы записаны: ' : 'Вы записаны: ') + dayLabel + ' в ' + slot;
+    $('#dText').textContent = svcNames[svc] + '. Ждём вас на проезде Шокальского, 50. Мастер позвонит на ' + ph.value + ', чтобы подтвердить запись. Если планы поменяются: +7 968 921-44-60.';
+    $('#bookBox').classList.add('ok'); chosen.beads = 1; T.beads = 1; T.chips = 0; T.vib = 0; T.dent = 0; return;
+  }
+  $('#dTitle').textContent = when === 'msg' ? (name ? name+', напишем вам в Telegram' : 'Напишем вам в Telegram') : (name ? name+', перезвоним ' : 'Перезвоним ') + whenLabel;
+  $('#dText').textContent = svcNames[svc] + '. Мастер ' + (when === 'msg' ? 'напишет на номер ' : 'позвонит на ') + ph.value + ', подскажет цену и подберёт время. Если удобнее сами: +7 968 921-44-60.';
+  $('#bookBox').classList.add('ok');
+  chosen.beads = 1; T.beads = 1; T.chips = 0; T.vib = 0; T.dent = 0;
+};
+$('#bAgain').onclick = function(){ $('#bookBox').classList.remove('ok'); };
+
+/* ---------- кадр ---------- */
+var t0 = performance.now(), intro = reduce ? 1 : 0, prev = t0;
+setTimeout(function(){ document.documentElement.classList.remove('intro'); }, reduce ? 0 : 700);
+function lerp(a,b,k){ return a+(b-a)*k; }
+function frame(now){
+  var raw = now - prev, dt = Math.min(0.05, raw/1000); prev = now;
+  /* слабый телефон: если кадры идут медленно, рисуем машину в меньшем разрешении */
+  if (raw < 200){ perfAcc += raw; perfN++; }
+  if (perfN >= 45){ var avg = perfAcc/perfN; perfAcc = 0; perfN = 0;
+    if (avg > 24 && quality > 0.45){ quality *= 0.8; lastW = 0; resize(); } }
+  var k = 1 - Math.exp(-dt*(reduce?30:3.2));
+  intro = Math.min(1, intro + dt*0.7);
+  for (var n in S){
+    if (n === 'paint' || n === 'world'){ for (var j=0;j<3;j++) S[n][j] = lerp(S[n][j], T[n][j], k*(n==='world'?0.8:1)); }
+    else S[n] = lerp(S[n], T[n], n==='chips' ? k*0.25 : k);
+  }
+  if (beat === 'dent'){
+    if (holding){ dentLeft = Math.max(0, dentLeft - dt*0.45); T.dent = dentLeft; S.dent = lerp(S.dent, T.dent, 0.5);
+      var dp = Math.round(dentLeft*100); $('#dentPct').textContent = dp+'%'; $('#dentFill').style.width = dp+'%';
+      if (dentLeft <= 0) hold(false); }
+  }
+  /* езда: прокрутка крутит колёса, кузов подаётся и покачивается */
+  var dy = scrollY - drive.lastY; drive.lastY = scrollY;
+  var vt = reduce ? 0 : Math.max(-60, Math.min(60, dy/Math.max(dt,0.008)/60));
+  drive.v = lerp(drive.v, vt, 1-Math.exp(-dt*6));
+  var wheelPx = 0.34*layout.sc*VH()/2;
+  drive.spin -= dy/Math.max(wheelPx*1.6,40);
+  drive.push = lerp(drive.push, -drive.v*0.0022, 1-Math.exp(-dt*5));
+  drive.scr += dy*0.0011;
+  var sway = reduce ? 0 : Math.sin(now/260)*Math.min(1,Math.abs(drive.v)/25)*0.006;
+  layout.off[0] = layout.base[0] + drive.push;
+  layout.off[1] = layout.base[1] - Math.abs(drive.push)*0.35 + sway;
+  mouse[0] = lerp(mouse[0], mouseT[0], k*0.6); mouse[1] = lerp(mouse[1], mouseT[1], k*0.6);
+  if (gl){
+    if (maskDirty){ gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,mask); maskDirty=false; }
+    var e = 1 - Math.pow(1-intro, 3);
+    gl.uniform2f(U.uRes, cv.width, cv.height);
+    gl.uniform1f(U.uTime, reduce ? 0 : (now-t0)/1000);
+    gl.uniform3f(U.uPaint, S.paint[0], S.paint[1], S.paint[2]); gl.uniform3f(U.uWorld, S.world[0], S.world[1], S.world[2]);
+    gl.uniform1f(U.uMatte, S.matte); gl.uniform1f(U.uChips, S.chips); gl.uniform1f(U.uSwirl, S.swirl);
+    gl.uniform1f(U.uBeads, S.beads); gl.uniform1f(U.uTint, S.tint); gl.uniform1f(U.uVib, reduce ? 0 : S.vib);
+    gl.uniform1f(U.uDent, S.dent); gl.uniform1f(U.uChrome, S.chrome); gl.uniform1f(U.uIntro, e); gl.uniform1f(U.uFade, layout.fade);
+    gl.uniform2f(U.uOff, layout.off[0], layout.off[1]); gl.uniform1f(U.uSc, layout.sc);
+    gl.uniform2f(U.uMouse, mouse[0], mouse[1]);
+    gl.uniform1f(U.uDoor, S.door); gl.uniform1f(U.uAmb, S.amb); gl.uniform1f(U.uClean, S.clean);
+    gl.uniform1f(U.uSpin, drive.spin); gl.uniform1f(U.uBlur, Math.min(1, Math.max(0, (Math.abs(drive.v)-6)/30))); gl.uniform1f(U.uScr, Math.sin(drive.scr)*0.6);
+    var L = lampAuto ? [0.25+0.35*Math.sin(now/2600), 0.0+0.18*Math.sin(now/1900)] : lampP; gl.uniform2f(U.uLamp, L[0], L[1]);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  updSpots(now);
+  requestAnimationFrame(frame);
+}
+
+/* ---------- виджеты на машине: точки двигаются вместе с ней ---------- */
+var SPOTS = [
+  {P:[-0.95,0.62], go:'tint',  t:'Тонировка', d:'от 4 000 ₽ · атермальная'},
+  {P:[-0.75,0.03], go:'film',  t:'Плёнка от сколов', d:'зоны риска, бронь стёкол'},
+  {P:[0.62,0.40], go:'color', t:'Антихром и цвет', d:'антихром от 3 000 ₽'},
+  {P:[0.15,0.13],  go:'dent',  t:'Вмятина?', d:'уберём без покраски, от 5 000 ₽'},
+  {P:[-0.45,-0.42],go:'quiet', t:'Шумоизоляция', d:'двери, пол, арки · от 17 000 ₽'},
+  {P:[0.55,-0.25], go:'shine', t:'Полировка и керамика', d:'блеск и защита лака'}
+];
+var spotsBox = $('#spots');
+SPOTS.forEach(function(sp, i){
+  var a = document.createElement('a'); a.className = 'spot'; a.href = '#'+sp.go;
+  a.innerHTML = '<i class="pt"></i><span class="card"><b>'+sp.t+'</b><small>'+sp.d+'</small></span>';
+  a.addEventListener('click', function(e){ e.preventDefault(); burst(e.clientX, e.clientY); document.getElementById(sp.go).scrollIntoView({behavior: reduce?'auto':'smooth'}); });
+  spotsBox.appendChild(a); sp.el = a; sp.ph = i*1.7;
+});
+function toScreen(P){
+  var w = innerWidth, h = VH();
+  return [w/2 + (layout.off[0] + P[0]*layout.sc)*h/2, h/2 - (layout.off[1] + P[1]*layout.sc)*h/2];
+}
+function updSpots(now){
+  var w = innerWidth, mob = w < 860, colTop = 1e9;
+  if (mob){ var cs = $('[data-beat="'+beat+'"] .col'); if (cs) colTop = cs.getBoundingClientRect().top; }
+  var hide = beat === 'book' || beat === 'reviews' || beat === 'contacts' || beat === 'services' || beat === 'about';
+  SPOTS.forEach(function(sp){
+    var q = toScreen(sp.P), bob = reduce ? 0 : Math.sin(now/900 + sp.ph)*3;
+    var inView = q[0] > 20 && q[0] < w-30 && q[1] > 70 && (!mob || (q[1] < VH()*0.62 && q[1] < colTop - 60));
+    var faded = layout.fade && sp.P[0] < -1.3;
+    var isOff = hide || !inView || faded || (mob && beat !== sp.go && beat !== 'hero');
+    sp.el.classList.toggle('off', isOff);
+    if (isOff && sp.wasOff) return; sp.wasOff = isOff;
+    sp.el.classList.toggle('on', beat === sp.go);
+    var cw = sp.cw || (sp.cw = sp.el.querySelector('.card').offsetWidth || 230), flip = q[0] + 28 + cw > w - 12;
+    sp.el.classList.toggle('flip', flip);
+    var dx = flip ? -(sp.el.offsetWidth - 18) : 0;
+    sp.el.style.transform = 'translate('+(q[0]-9 + dx + mouse[0]*6)+'px,'+(q[1]-9 + bob - mouse[1]*6)+'px)';
+  });
+}
+
+/* ---------- строки цен: нажал — и сразу к записи с этой услугой ---------- */
+$$('section[data-beat] .price div').forEach(function(row){
+  var b = row.closest('section').getAttribute('data-beat');
+  row.setAttribute('role','button'); row.tabIndex = 0;
+  function go(e){
+    if (e) burst(e.clientX || innerWidth/2, e.clientY || VH()/2);
+    var c = $('#bSvc .chip[data-s="'+b+'"]') || $('#bSvc .chip[data-s="other"]'); c.click();
+    $('#book').scrollIntoView({behavior: reduce?'auto':'smooth'});
+  }
+  row.addEventListener('click', go);
+  row.addEventListener('keydown', function(e){ if (e.key === 'Enter') go(); });
+});
+
+/* ---------- магнитные кнопки и волна от нажатия ---------- */
+function burst(x, y){
+  if (reduce) return;
+  var d = document.createElement('i'); d.className = 'burst'; d.style.left = x+'px'; d.style.top = y+'px';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 650);
+}
+var fine = matchMedia('(pointer:fine)').matches;
+$$('.btn').forEach(function(b){
+  if (!fine || reduce) return;
+  b.addEventListener('pointermove', function(e){
+    var r = b.getBoundingClientRect(), x = e.clientX - r.left - r.width/2, y = e.clientY - r.top - r.height/2;
+    b.style.transform = 'translate('+x*0.22+'px,'+y*0.3+'px)';
+  });
+  b.addEventListener('pointerleave', function(){ b.style.transform = ''; });
+});
+document.addEventListener('click', function(e){ var t = e.target.closest('.btn,.chip'); if (t) burst(e.clientX, e.clientY); });
+
+/* ---------- карточки наклоняются за курсором, отзывы можно таскать ---------- */
+$$('.rv, .book, .facts').forEach(function(c){
+  c.classList.add('tilt');
+  if (!fine || reduce) return;
+  c.addEventListener('pointermove', function(e){
+    if (c.classList.contains('drag')) return;
+    var r = c.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+    var k = c.classList.contains('book') ? 3 : 8;
+    c.style.transform = 'perspective(900px) rotateY('+x*k+'deg) rotateX('+(-y*k)+'deg) translateZ(0)';
+  });
+  c.addEventListener('pointerleave', function(){ if (!c.classList.contains('drag')) c.style.transform = ''; });
+});
+$$('.rv').forEach(function(c, i){
+  if (!reduce) c.style.animation = 'float '+(5+i)+'s ease-in-out '+(-i*1.3)+'s infinite';
+  var sx = 0, dx = 0, on = false;
+  c.addEventListener('pointerdown', function(e){ on = true; sx = e.clientX; c.classList.add('drag'); c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointermove', function(e){ if (!on) return; dx = e.clientX - sx; c.style.transform = 'translateX('+dx+'px) rotate('+dx*0.03+'deg)'; });
+  function up(){
+    if (!on) return; on = false; c.classList.remove('drag');
+    if (Math.abs(dx) > 90){            // смахнули — карточка уходит в конец списка
+      c.style.transform = 'translateX('+(dx>0?600:-600)+'px) rotate('+(dx>0?12:-12)+'deg)'; c.style.opacity = 0;
+      setTimeout(function(){ var p = c.parentNode; c.style.transition='none'; c.style.transform=''; p.appendChild(c);
+        requestAnimationFrame(function(){ c.style.transition=''; c.style.opacity = 1; }); }, 350);
+    } else c.style.transform = '';
+    dx = 0;
+  }
+  c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+});
+var rvBox = $('.reviews'); if (rvBox){ var hint = document.createElement('div'); hint.className='hint'; hint.textContent='Смахните отзыв в сторону, чтобы увидеть следующий'; rvBox.parentNode.insertBefore(hint, rvBox.nextSibling); }
+
+/* ---------- цифры набегают ---------- */
+var counted = false;
+function countUp(){
+  if (counted) return; counted = true;
+  $$('.rate b, #reviews h2').forEach(function(el){
+    var node = el.firstChild, t0 = performance.now();
+    (function tick(now){ var k = Math.min(1, (now - t0)/900), v = (5*(1-Math.pow(1-k,3))).toFixed(1).replace('.',',');
+      node.nodeValue = v + (el.tagName === 'H2' ? ' ' : ''); if (k < 1) requestAnimationFrame(tick); })(t0);
+  });
+}
+setTimeout(countUp, reduce ? 0 : 900);
+
+
+/* ---------- «Что мы делаем»: наведение — машина показывает услугу ---------- */
+var glowT = 0;
+function preview(kind){
+  var t = T; t.chips=0; t.swirl=0; t.vib=0; t.dent=0; t.tint=0.6; t.beads=chosen.beads; t.door=0; t.amb=0; t.clean=0; t.paint=beatPaint.slice(); t.matte=beatMatte; t.chrome=chosen.chrome;
+  if (kind==='film'){ t.chips = 1; }
+  if (kind==='color'){ var cs=[[0.80,0.79,0.76],[0.02,0.07,0.22],[0.30,0.015,0.02],[0.16,0.17,0.10]]; glowT=(glowT+1)%cs.length; t.paint=cs[glowT]; t.matte = glowT===3?1:0; }
+  if (kind==='carbon'){ t.paint=[0.03,0.03,0.035]; t.matte=0.55; }
+  if (kind==='chrome'){ t.chrome = 0; }
+  if (kind==='swirl'){ t.swirl = 1; }
+  if (kind==='beads'){ t.beads = 1; }
+  if (kind==='dent'){ t.dent = 1; }
+  if (kind==='tint'){ t.tint = 0.08; }
+  if (kind==='glass'){ t.tint = 0.95; }
+  if (kind==='quiet'){ t.vib = 1; }
+  if (kind==='clean' || kind==='leather'){ t.door = 1; t.clean = 1; }
+  if (kind==='ambient'){ t.door = 1; t.amb = 1; }
+  if (kind==='quietd' || kind==='audio'){ t.door = 1; t.vib = 1; }
+}
+$$('.chip.svc').forEach(function(c){
+  c.addEventListener('pointerenter', function(){ if (beat==='services'){ $$('.chip.svc').forEach(function(x){x.classList.remove('lit');}); c.classList.add('lit'); preview(c.dataset.p); } });
+  c.addEventListener('click', function(){
+    var k = $('#bSvc .chip[data-s="'+c.dataset.s+'"]'); if (k) k.click();
+    svcNames.other = c.textContent; if (c.dataset.s === 'other') upd();
+    $('#book').scrollIntoView({behavior: reduce?'auto':'smooth'});
+  });
+});
+
+pickBeat(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
